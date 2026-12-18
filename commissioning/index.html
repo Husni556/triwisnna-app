@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="manifest" href="./manifest.json"><meta name="theme-color" content="#0F172A"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Commissioning"><meta name="apple-mobile-web-app-status-bar-style" content="black"><script>window.PWA_APP="comm"</script><script src="./config.js"></script><script src="./pwa.js"></script>
+<base target="_top">
+<meta charset="utf-8">
+
+<title>Commissioning TRIWISNNA</title>
+<style>
+:root{--bg:#F1F5F9;--card:#fff;--ink:#0F172A;--ink2:#475569;--ink3:#94A3B8;--line:#E2E8F0;--brand:#0F172A;--acc:#22C55E;--bar:#2370cd;--bar2:#84b9f3;--good:#0aac23;--warn:#fbb315;--serious:#f18a59;--crit:#dc3c3d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,Segoe UI,Roboto,Arial,sans-serif}
+header{background:var(--brand);color:#F8FAFC;padding:12px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-bottom:4px solid var(--acc)}
+header h1{font-size:17px;margin:0;flex:1 1 auto}header .sub{font-size:12px;color:#CBD5E1;display:block;font-weight:400}
+button,.btn{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:6px;padding:7px 12px;cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#052e16;font-weight:600}button.danger{color:var(--crit)}
+header button{background:#1E293B;color:#F8FAFC;border-color:#334155}header button.pri{background:var(--acc);color:#052e16}
+nav{display:flex;gap:4px;overflow-x:auto;padding:10px 18px 0;background:var(--bg);position:sticky;top:0;z-index:5}
+nav button{border-radius:6px 6px 0 0;border-bottom:none;white-space:nowrap;background:#E2E8F0;color:var(--ink2)}nav button.on{background:#fff;color:var(--ink);font-weight:600}
+main{padding:0 18px 30px}.panel{background:#fff;border-radius:0 8px 8px 8px;padding:16px;min-height:300px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:16px}
+.kpi{border:1px solid var(--line);border-radius:8px;padding:12px;cursor:pointer;background:#fff}.kpi:hover{border-color:var(--ink3)}
+.kpi .n{font-size:28px;font-weight:700;line-height:1.1}.kpi .l{color:var(--ink2);font-size:12.5px}.kpi .i{font-size:12px;font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.box{border:1px solid var(--line);border-radius:8px;padding:12px}.box h3{margin:0 0 10px;font-size:14px}
+.bars{display:grid;grid-template-columns:minmax(120px,50%) 1fr auto;gap:6px 8px;align-items:center;font-size:13px}
+.bars .t{height:14px;background:#F1F5F9;border-radius:0 4px 4px 0}.bars .f{height:14px;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px}
+.bars .lb{color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bars .v{font-variant-numeric:tabular-nums;font-weight:600;min-width:28px;text-align:right}
+.bars .row{display:contents}.bars .row:hover .lb{color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}.tools input,.tools select{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:6px}
+.tools .cnt{color:var(--ink2);font-size:12.5px;margin-left:auto}
+.tbl{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:12.5px}th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:#F8FAFC;font-weight:600;white-space:nowrap;cursor:pointer;z-index:1}tr:hover td{background:#F8FAFC}
+td.w{min-width:240px}.pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11.5px;font-weight:600;white-space:nowrap;border:1px solid}
+.p-good{color:#065f16;background:#E9F8EC;border-color:#9fdcaa}.p-warn{color:#7a4f00;background:#FFF6DF;border-color:#f6d27c}.p-crit{color:#9b1c1c;background:#FDECEC;border-color:#f1a7a7}.p-mute{color:var(--ink2);background:#F1F5F9;border-color:var(--line)}
+.heat td{text-align:center;font-variant-numeric:tabular-nums}.heat td:first-child,.heat th:first-child{text-align:left}
+.note{color:var(--ink2);font-size:12.5px}.empty{padding:30px;text-align:center;color:var(--ink2)}
+dialog{border:none;border-radius:10px;padding:0;width:min(620px,94vw);box-shadow:0 20px 50px rgba(0,0,0,.3)}dialog::backdrop{background:rgba(15,23,42,.5)}
+.dh{background:var(--brand);color:#fff;padding:12px 16px;font-weight:600;display:flex;justify-content:space-between}.db{padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.db label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--ink2)}.db label.full{grid-column:1/-1}
+.db input,.db select,.db textarea{font:inherit;color:var(--ink);padding:8px 10px;border:1px solid var(--line);border-radius:6px}.db textarea{min-height:80px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips label{flex-direction:row;align-items:center;gap:4px;border:1px solid var(--line);border-radius:14px;padding:3px 9px;color:var(--ink);cursor:pointer}
+.radio{display:flex;gap:14px}.radio label{flex-direction:row;align-items:center;gap:6px;color:var(--ink);font-size:14px}
+.df{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}.auto{font-size:12px;color:var(--good)}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;display:none;z-index:50;max-width:90vw}
+@media(max-width:600px){.db{grid-template-columns:1fr}header h1{font-size:15px}}
+.instm{position:fixed;inset:0;background:rgba(15,23,42,.6);display:flex;align-items:flex-end;justify-content:center;z-index:60;padding:0}
+.instm[hidden]{display:none}
+.instb{background:#fff;color:#0F172A;width:min(460px,100%);border-radius:14px 14px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));font:15px/1.5 Inter,Segoe UI,Roboto,Arial,sans-serif;max-height:90vh;overflow:auto}
+.instb h2{font-size:18px;margin:0 0 8px}.instb ol{margin:0 0 10px;padding-left:20px}.instb li{margin-bottom:8px}
+.instn{font-size:13px;color:#475569;margin:0 0 14px}.instw{font-size:13px;background:#FEF3C7;color:#92400E;padding:8px 10px;border-radius:6px;margin:0 0 10px}
+.instok{width:100%;min-height:46px;border:0;border-radius:8px;background:#0F172A;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+@media(min-width:701px){.instm{align-items:center;padding:16px}.instb{border-radius:10px}}
+@media(max-width:700px){
+body{font-size:15px}
+header{padding:10px 12px;gap:8px}header h1{flex:1 1 100%;font-size:16px}header button{flex:1 1 auto;min-height:42px;font-size:13.5px;padding:6px 10px}
+nav{padding:8px 8px 0;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav button{min-height:44px;font-size:13.5px}
+main{padding:0 8px calc(24px + env(safe-area-inset-bottom))}.panel{padding:12px 10px;border-radius:0 8px 8px 8px}
+.kpis{grid-template-columns:repeat(2,1fr);gap:8px}.kpi{padding:10px}.kpi .n{font-size:22px}.kpi .l{font-size:12px}
+.grid2{grid-template-columns:1fr}.bars{grid-template-columns:minmax(90px,46%) 1fr auto}
+.tools{gap:6px}.tools input,.tools select{font-size:16px;min-height:44px;flex:1 1 140px;background:#fff}.tools #q{min-width:0!important;flex:1 1 100%}.tools button{min-height:44px;flex:1 1 100%}.tools .cnt{width:100%;margin-left:0}
+.tbl{max-height:none;overflow:visible;border:0}
+.tbl table:not(.heat){display:block;font-size:14px}
+.tbl table:not(.heat) thead{display:block;position:sticky;top:52px;z-index:2;background:#fff;padding:4px 0 8px}
+.tbl table:not(.heat) thead tr{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;align-items:center}
+.tbl table:not(.heat) thead tr::before{content:'Urutkan:';flex:none;font-size:12px;color:var(--ink2)}
+.tbl table:not(.heat) th{position:static;flex:none;border:1px solid var(--line);border-radius:14px;padding:6px 10px;font-size:12px;background:#F8FAFC;min-height:34px}
+.tbl table:not(.heat) tbody{display:grid;gap:8px}
+.tbl table:not(.heat) tr{display:grid;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
+.tbl table:not(.heat) tr:hover td{background:none}
+.tbl table:not(.heat) td{display:flow-root;border:0;padding:3px 0 3px 118px;min-width:0}
+.tbl table:not(.heat) td::before{content:attr(data-l);float:left;width:110px;margin-left:-118px;color:var(--ink2);font-size:12px;line-height:1.5}
+.tbl table:not(.heat) td:first-child{padding-left:0;font-size:15px}.tbl table:not(.heat) td:first-child::before{content:none}
+.tbl table:not(.heat) td:empty{display:none}
+.heat{font-size:12px}
+dialog{width:100%!important;max-width:100%;max-height:92vh;margin:auto 0 0;border-radius:14px 14px 0 0}.pill{white-space:normal}
+dialog form{display:flex;flex-direction:column;max-height:92vh}.db{overflow:auto}.df{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.db input,.db select,.db textarea{font-size:16px;min-height:44px}.df button{min-height:44px;flex:1}.df button.danger{flex:0 0 auto}
+.chips label{min-height:36px}
+#toast{bottom:calc(16px + env(safe-area-inset-bottom))}
+}
+
+</style>
+</head>
+<body>
+<header>
+  <h1>Commissioning TRIWISNNA<span class="sub" id="sync">Memuat data…</span></h1>
+  <button id="bXls">⬇ Unduh Laporan Excel</button>
+  <button id="bSeg" title="Muat ulang data">⟳ Segarkan</button>
+  <button id="bMasuk">Masuk admin</button>
+  <button id="instBtn" type="button">📲 Pasang di HP</button>
+</header>
+<nav id="tabs"></nav>
+<main><div class="panel" id="isi"><div class="empty">Memuat data…</div></div></main>
+
+<dialog id="dlg">
+  <form method="dialog" id="frm">
+    <div class="dh"><span id="dT">Tambah Alat – Precommissioning Internal</span><span style="cursor:pointer" id="dX">✕</span></div>
+    <div class="db">
+      <label>Vehicle Number *<input id="fLam" list="dlLam" required placeholder="mis. TWDT103" autocomplete="off"><span class="auto" id="fAuto"></span></label>
+      <label>Tanggal precommissioning *<input id="fTgl" type="date" required></label>
+      <label>No. Polisi<input id="fPol"></label>
+      <label>Equipment Category<input id="fKat" list="dlKat"></label>
+      <label>Brand<input id="fBrand"></label>
+      <label>Model<input id="fModel"></label>
+      <label>Dept Custodian<input id="fDept" list="dlDept"></label>
+      <label>Divisi Custodian<input id="fDiv" list="dlDiv"></label>
+      <label class="full">Status internal precommissioning *<span class="radio"><label><input type="radio" name="fSt" value="Lulus"> Lulus</label><label><input type="radio" name="fSt" value="Tidak Lulus"> Tidak Lulus</label></span></label>
+      <label class="full">Kategori temuan<span class="chips" id="fKt"></span></label>
+      <label class="full">Detail temuan<textarea id="fDet" placeholder="Tulis temuan satu per baris, mis. kampas rem depan tipis"></textarea></label>
+      <label>Dicatat oleh<input id="fOleh"></label>
+      <input type="hidden" id="fId">
+    </div>
+    <div class="df"><button type="button" class="danger" id="dHapus" style="margin-right:auto;display:none">Hapus</button><button type="button" id="dBatal">Batal</button><button type="submit" class="pri" id="dSimpan">Simpan</button></div>
+  </form>
+</dialog>
+<dialog id="dPin" style="width:min(360px,92vw)"><form id="fPin"><div class="dh"><span>Masuk admin</span></div><div class="db" style="grid-template-columns:1fr"><label>PIN admin<input id="pin" type="password" inputmode="numeric" autocomplete="off" required></label><span class="note">PIN dipakai untuk menambah atau mengubah catatan precommissioning internal.</span></div><div class="df"><button type="button" id="pBatal">Batal</button><button type="submit" class="pri">Masuk</button></div></form></dialog>
+<datalist id="dlLam"></datalist><datalist id="dlKat"></datalist><datalist id="dlDept"></datalist><datalist id="dlDiv"></datalist>
+<div id="toast"></div>
+
+<script>
+var CommCore=function(){"use strict";var t=864e5,e={CLOSED:1},a={REJECT:1,REJECTED:1,FAILED:1,FAIL:1},n={OPEN:"Open",ON_PROGRESS:"On Progress",IN_PROGRESS:"In Progress",APPROVED:"Approved (menunggu inspeksi)",CLOSED:"Closed (lulus)",REJECT:"Rejected",REJECTED:"Rejected",FAILED:"Failed",WAITING:"Waiting"},i=[["supt","Supt/Koord. HSE KPC"],["pjo","PJO KPC"],["pjoSelf","PJO Kontraktor"],["mgr","Manager Dept Custodian"]],r=["supt","pjoSelf","mgr"],o=[["Rem",/\b(rem|brake|parking brake|handbrake)/i],["Kemudi / steering",/steer|kemudi|stir\b|tie rod|ball joint/i],["Ban & roda",/\bban\b|tire|tyre|velg|rim\b|roda|wheel|baut roda|\bnut\b/i],["Mesin",/engine|mesin|smoke|asap|overheat|radiator|starter|black smoke/i],["Transmisi & penggerak",/transmisi|transmission|gardan|kopling|clutch|propeller|axle|final drive/i],["Kebocoran oli / fluida",/bocor|leak|rembes|oli tumpah|seepage/i],["Kelistrikan & lampu",/lampu|lamp|light|listrik|electric|batter|aki\b|kabel|wiring|terminal|panel|sein|sinjal|sign|indicator|indikator|fuse|isolasi|outlet|stop kontak|grounding/i],["Suspensi & rangka",/stabilizer|bushing|suspensi|suspension|shock|per\b|leaf spring|rangka|chassis|frame|mounting|bracket|retak|crack|patah/i],["Kabin, pintu & kaca",/kaca|glass|wiper|pintu|door|lock|kunci|spion|mirror|jok\b|kabin|cabin|tangga|handrail|pegangan/i],["Alat keselamatan",/seat ?belt|sabuk|apar|fire ext|klakson|horn|alarm|buzzer|backing|beacon|rotary|bendera|flag|p3k|first aid|ganjal|wheel chock|segitiga|rops|fops/i],["Instrumen & gauge",/hour ?meter|hm\b|speedometer|odometer|gauge|meter rusak|dashboard|instrument/i],["Dokumen & prosedur",/dokumen|document|stnk|kir\b|prosedur|procedure|sop\b|\bma\b|pengajuan|izin|permit|sertifikat|certificate|manual|historical/i],["Kehadiran / jadwal",/tidak datang|tidak hadir|jadwal|schedule|terlambat|no show/i],["Kebersihan & housekeeping",/kotor|bersih|clean|housekeeping|sampah|debu/i]];function l(t){return null==t?"":String(t).trim()}function s(t){return l(t).toUpperCase()}function u(t){return s(t).replace(/[^A-Z0-9]/g,"")}function d(t){var e=/^(\d{4})-(\d{2})-(\d{2})/.exec(l(t));return e?e[1]+"-"+e[2]+"-"+e[3]:""}function m(t){var e=/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(l(t));return e?new Date(Date.UTC(+e[1],+e[2]-1,+e[3],+e[4],+e[5])+288e5).toISOString().slice(0,10):d(t)}function c(t){return new Date((t||new Date).getTime()+288e5).toISOString().slice(0,10)}function p(t){var e=d(t);return e?new Date(Date.UTC(+e.slice(0,4),+e.slice(5,7)-1,+e.slice(8,10))):""}function k(t){return n[s(t)]||l(t)}function g(t){var n=s(t);return!(!n||e[n]||a[n]||/^CANCEL/.test(n))}function h(t){var e=l(t);if(!e)return[];var a=o.filter(function(t){return t[1].test(e)}).map(function(t){return t[0]});return a.length?a:["Lainnya"]}function f(t,e){return/tidak datang|tidak hadir|jadwal|no show/i.test(t)?"Tidak hadir sesuai jadwal":/tidak perlu di ?commission|tidak perlu commission|bukan unit/i.test(t)?"Ditolak (administrasi)":/commission|inspect|ohs/i.test(e)?"Tidak lulus inspeksi":"Ditolak"}function b(t,e){return/administrasi/.test(t)?["Administrasi"]:h(e)}function v(t){var e=(t=t||{}).equipmentType||{},a=e.equipmentCategory||{};return{id:l(t.id),lambung:l(t.lambungLabel)||l(t.prefix_kendaraan)+l(t.no_kendaraan)||l(t.vehicle_name),brand:l(t.brand),model:l(t.model),tahun:l(t.year),polisi:l(t.serialPolice),rangka:l(t.serialChassis),tipe:l(e.description||e.name),kat:l(a.name),stiker:l(t.stickerValidityPeriod),cetak:d(t.printedAt)}}function S(t){return!t.kontr||/triwis/i.test(t.kontr)}function T(t){return Object.keys(t).map(function(e){return[e,t[e]]}).sort(function(t,e){return e[1]-t[1]})}var y=function(){for(var t,e=[],a=0;a<256;a++){t=a;for(var n=0;n<8;n++)t=1&t?3988292384^t>>>1:t>>>1;e[a]=t>>>0}return e}();function x(t){var e=new TextEncoder,a=[],n=[],i=0;function r(t){return[255&t,t>>>8&255]}function o(t){return[255&t,t>>>8&255,t>>>16&255,t>>>24&255]}t.forEach(function(t){var l=e.encode(t.name),s=e.encode(t.data),u=function(t){for(var e=4294967295,a=0;a<t.length;a++)e=y[255&(e^t[a])]^e>>>8;return(4294967295^e)>>>0}(s),d=[].concat(o(67324752),r(20),r(2048),r(0),r(0),r(33),o(u),o(s.length),o(s.length),r(l.length),r(0));a.push(new Uint8Array(d),l,s),n.push([].concat(o(33639248),r(20),r(20),r(2048),r(0),r(0),r(33),o(u),o(s.length),o(s.length),r(l.length),r(0),r(0),r(0),r(0),o(0),o(i)),l),i+=d.length+l.length+s.length});var l=i,s=0;n.forEach(function(t){var e=t instanceof Uint8Array?t:new Uint8Array(t);a.push(e),s+=e.length}),a.push(new Uint8Array([].concat(o(101010256),r(0),r(0),r(t.length),r(t.length),o(s),o(l),r(0))));var u=a.reduce(function(t,e){return t+e.length},0),d=new Uint8Array(u),m=0;return a.forEach(function(t){d.set(t,m),m+=t.length}),d}function E(t){return String(t).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}function w(t){var e="";for(t++;t>0;){var a=(t-1)%26;e=String.fromCharCode(65+a)+e,t=Math.floor((t-1)/26)}return e}function C(e,a){var n=e.rows,i=n.reduce(function(t,e){return Math.max(t,e.length)},1),r='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">';if(r+='<sheetViews><sheetView workbookViewId="0">'+(a?'<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>':"")+"</sheetView></sheetViews>",e.widths){r+="<cols>";for(var o=0;o<i;o++)r+='<col min="'+(o+1)+'" max="'+(o+1)+'" width="'+(e.widths[o]||10)+'" customWidth="1"/>';r+="</cols>"}return r+="<sheetData>",n.forEach(function(e,n){r+='<row r="'+(n+1)+'">',e.forEach(function(e,i){if(""!==e&&null!=e){var o=w(i)+(n+1),l=a&&0===n;e instanceof Date?r+='<c r="'+o+'" s="1"><v>'+(e.getTime()/t+25569)+"</v></c>":r+="number"==typeof e?'<c r="'+o+'"'+(l?' s="2"':"")+"><v>"+e+"</v></c>":'<c r="'+o+'" t="inlineStr"'+(l?' s="2"':"")+'><is><t xml:space="preserve">'+E(e)+"</t></is></c>"}}),r+="</row>"}),r+="</sheetData>",a&&n.length>1&&(r+='<autoFilter ref="A1:'+w(i-1)+n.length+'"/>'),r+"</worksheet>"}return{ringkasTiket:function(t){return{id:l(t.id),no:l(t.ticketNumber),tgl:d(t.ticketRequestDate),lok:l(t.requestLocation),st:s(t.status),pengajuan:l(t.stickerStatus),sticker:l(t.requestSticker),div:l(t.divisiCustodian),dept:l(t.deptCustodian),kontr:l(t.contractor),odo:null==t.odometer?"":t.odometer,ap:{supt:l(t.suptStaffApproval),pjo:l(t.pjoStaffApproval),pjoSelf:l(t.pjoSelfStaffApproval),mgr:l(t.mgrDeptApproval)},dibuat:l(t.created_at),ditutup:l(t.closed_at),berlaku:d(t.validityDate),pesan:l(t.message),tolak:l(t.rejectReason),oleh:l(t.created_by),eq:v(t.equipment),gagal:(t.historyReject||[]).map(function(t){return{at:l(t.createdAt),oleh:l(t.rejectedBy),alasan:l(t.rejectReason)}})}},ringkasAlat:function(t){return v(t)},olah:function(n,o){var p=c((o=o||{}).now||new Date),v=(n.tiket||[]).filter(S),T=n.internal||[],y={},x=[];function E(t){var e=u(t.lambung)||"ID:"+t.id,a=y[e];return a||(a=y[e]={k:e,lambung:t.lambung,tiket:[],internal:[],eq:{}},x.push(a)),Object.keys(t).forEach(function(e){t[e]&&!a.eq[e]&&(a.eq[e]=t[e])}),a.lambung||(a.lambung=t.lambung),a}(n.alat||[]).forEach(function(t){E(t)}),v.forEach(function(t){E(t.eq).tiket.push(t)}),T.forEach(function(t){E({lambung:t.lambung,polisi:t.polisi,brand:t.brand,model:t.model,kat:t.kat}).internal.push(t)});var w=x.map(function(n){n.tiket.sort(function(t,e){return t.dibuat<e.dibuat?1:-1});var i=n.tiket[0]||null,r=n.tiket.filter(function(t){return e[t.st]})[0]||null,o=n.tiket.filter(function(t){return g(t.st)})[0]||null,s=/^\d{4}-\d{2}-\d{2}/.test(n.eq.stiker)?d(n.eq.stiker):"",u=r&&r.berlaku||s;r&&r.berlaku&&s&&s>r.berlaku&&(u=s);var c,k,h=u?function(e,a){return Math.round((Date.parse(a)-Date.parse(e))/t)}(p,u):"";r&&(!u||u>=p)?(c="Sudah",k=u?h<=30?"Berlaku, habis ≤ 30 hari":"Berlaku":"Lulus (masa berlaku belum tercatat)"):o?(c="Belum",k=r?"Sticker habis, perpanjangan sedang diproses":"Sedang proses pengajuan"):r?(c="Belum",k="Sticker sudah habis masa berlaku"):i&&a[i.st]?(c="Belum",k="Pengajuan ditolak / tidak lulus"):n.tiket.length||n.eq.id?(c="Belum",k="Belum pernah diajukan"):(c="Belum",k="Hanya tercatat di internal (belum ada di portal)");var f=o||i||{},b=function(t){return t.internal.slice().sort(function(t,e){return l(e.tgl+e.diubah)<l(t.tgl+t.diubah)?-1:1})[0]||null}(n);return{k:n.k,lambung:n.lambung,polisi:n.eq.polisi||"",brand:n.eq.brand||"",model:n.eq.model||"",tahun:n.eq.tahun||"",kat:n.eq.kat||"",tipe:n.eq.tipe||"",dept:f.dept||b&&b.dept||"",div:f.div||b&&b.div||"",sticker:f.sticker||"",pengajuan:f.pengajuan||"",tiketNo:f.no||"",tiketSt:f.st||"",tiketTgl:f.tgl||"",closedNo:r?r.no:"",closedTgl:r?r.tgl||m(r.ditutup):"",ditutup:r?m(r.ditutup):"",berlaku:u,sisa:h,kelompok:c,alasan:k,jmlTiket:n.tiket.length,jmlGagal:n.tiket.reduce(function(t,e){return t+e.gagal.length},0),diPortal:!(!n.eq.id&&!n.tiket.length),intStatus:b?b.status:"",intKat:b?b.katTemuan:"",intDetail:b?b.detail:"",intTgl:b?b.tgl:"",intId:b?b.id:""}}),C={};function D(t){var e=[],a=[];return i.forEach(function(n){var i=s(t.ap[n[0]]);/DECLIN|REJECT/.test(i)&&"pjo"!==n[0]?a.push(n[1]):r.indexOf(n[0])>=0&&"APPROVED"!==i&&e.push(n[1])}),a.length?"Ditolak: "+a.join(", "):e.length?"Menunggu: "+e.join(", "):"Lengkap"}w.forEach(function(t){C[t.k]=t});var j=v.map(function(t){var e=C[u(t.eq.lambung)||"ID:"+t.eq.id]||{};return{no:t.no,lambung:t.eq.lambung,polisi:t.eq.polisi,brand:t.eq.brand,model:t.eq.model,kat:t.eq.kat,tipe:t.eq.tipe,dept:t.dept,div:t.div,tgl:t.tgl,lok:t.lok,st:t.st,stLabel:k(t.st),pengajuan:t.pengajuan,sticker:t.sticker,berlaku:t.berlaku,dibuat:m(t.dibuat),ditutup:m(t.ditutup),odo:t.odo,oleh:t.oleh,ap:t.ap,apStatus:D(t),proses:g(t.st),jmlGagal:t.gagal.length,intStatus:e.intStatus||"",intKat:e.intKat||"",intDetail:e.intDetail||""}}).sort(function(t,e){return t.dibuat<e.dibuat?1:-1}),I=[];v.forEach(function(t){var e={};if(t.gagal.forEach(function(a){e[l(a.alasan)]=1;var n=f(a.alasan,a.oleh);I.push({tgl:m(a.at),lambung:t.eq.lambung,no:t.no,kat:t.eq.kat,brand:t.eq.brand,model:t.eq.model,sticker:t.sticker,hasil:n,temuan:a.alasan,katTemuan:b(n,a.alasan),oleh:a.oleh,stSekarang:k(t.st),sumber:"Portal"})}),a[t.st]){var n=t.tolak||t.pesan;e[l(n)]||I.push({tgl:m(t.ditutup||t.dibuat),lambung:t.eq.lambung,no:t.no,kat:t.eq.kat,brand:t.eq.brand,model:t.eq.model,sticker:t.sticker,hasil:f(n,""),temuan:n,katTemuan:b(f(n,""),n),oleh:"",stSekarang:k(t.st),sumber:"Portal"})}}),T.forEach(function(t){if(/tidak/i.test(t.status)){var e=C[u(t.lambung)]||{},a=l(t.katTemuan)?l(t.katTemuan).split(/\s*[,;]\s*/):h(t.detail);I.push({tgl:d(t.tgl),lambung:t.lambung,no:"",kat:e.kat||t.kat||"",brand:e.brand||t.brand||"",model:e.model||t.model||"",sticker:e.sticker||"",hasil:"Tidak lulus precommissioning internal",temuan:t.detail,katTemuan:a,oleh:t.oleh||"Internal",stSekarang:e.tiketSt?k(e.tiketSt):"",sumber:"Internal"})}}),I.sort(function(t,e){return t.tgl<e.tgl?1:-1});var q={kat:{},bulan:{},katAlat:{},unit:{},hasil:{}};I.forEach(function(t){q.hasil[t.hasil]=(q.hasil[t.hasil]||0)+1;var e=t.tgl.slice(0,7);t.katTemuan.forEach(function(t){q.kat[t]=(q.kat[t]||0)+1;var a=q.bulan[e]=q.bulan[e]||{};a[t]=(a[t]||0)+1}),t.kat&&(q.katAlat[t.kat]=(q.katAlat[t.kat]||0)+1),t.lambung&&(q.unit[t.lambung]=(q.unit[t.lambung]||0)+1)});var P=j.filter(function(t){return t.proses}),A={};P.forEach(function(t){A[u(t.lambung)]=1});var F=w.filter(function(t){return t.intStatus&&!A[t.k]&&"Sudah"!==t.kelompok});function N(t,e){var a={};return t.forEach(function(t){var n=e(t)||"(kosong)";a[n]=(a[n]||0)+1}),a}var R={hari:p,alat:w.length,alatPortal:w.filter(function(t){return t.diPortal}).length,sudah:w.filter(function(t){return"Sudah"===t.kelompok}).length,belum:w.filter(function(t){return"Belum"===t.kelompok}).length,habis30:w.filter(function(t){return"Sudah"===t.kelompok&&""!==t.sisa&&t.sisa<=30}).length,proses:P.length,tiket:j.length,gagal:I.filter(function(t){return"Portal"===t.sumber}).length,gagalInternal:I.filter(function(t){return"Internal"===t.sumber}).length,internal:T.length,intLulus:T.filter(function(t){return/^lulus/i.test(t.status)}).length,intTidak:T.filter(function(t){return/tidak/i.test(t.status)}).length,perAlasan:N(w.filter(function(t){return"Belum"===t.kelompok}),function(t){return t.alasan}),perStatus:N(j,function(t){return t.stLabel}),perSticker:N(j,function(t){return t.sticker}),perPengajuan:N(j,function(t){return t.pengajuan}),perApproval:N(j,function(t){return/^Menunggu/.test(t.apStatus)?"Menunggu":/^Ditolak/.test(t.apStatus)?"Ditolak":t.apStatus}),perKat:N(w,function(t){return t.kat})};return{alat:w,tiket:j,gagal:I,tren:q,proses:P,calon:F,internal:T,stats:R,sync:n.sync||""}},excel:function(t,e){e=e||{};var a=t.stats,n=[];function r(t,e){n.push([t,"Jumlah"]),T(e).forEach(function(t){n.push(t)}),n.push([])}n.push(["Laporan Commissioning TRIWISNNA"],["Data portal per",e.stamp||t.sync||a.hari],[]),n.push(["Ringkasan","Jumlah"],["Total alat (portal + internal)",a.alat],["Sudah commissioning (sticker berlaku)",a.sudah],["  di antaranya habis ≤ 30 hari",a.habis30],["Belum commissioning",a.belum],["Tiket sedang proses pengajuan",a.proses],["Total tiket commissioning",a.tiket],["Kejadian gagal / tidak lulus (portal)",a.gagal],["Precommissioning internal",a.internal],["  Lulus internal",a.intLulus],["  Tidak lulus internal",a.intTidak],[]),r("Belum commissioning per alasan",a.perAlasan),r("Tiket per status",a.perStatus),r("Status approval tiket",a.perApproval),r("Jenis sticker (Sticker Request)",a.perSticker),r("Jenis pengajuan",a.perPengajuan),r("Kategori temuan (tidak lulus)",t.tren.kat);var o=["Status Internal Precommissioning","Kategori Temuan Internal","Detail Temuan Internal"],s=[["Vehicle Number","No. Polisi","Brand","Model","Equipment Category","Tipe","Dept Custodian","Divisi Custodian","Jenis Sticker","Pengajuan","No. Tiket Lulus","Tgl Commissioning","Tgl Closed","Sticker Berlaku s.d.","Sisa Hari","Keterangan"].concat(o)],d=[["Vehicle Number","No. Polisi","Brand","Model","Equipment Category","Tipe","Dept Custodian","Alasan Belum","Tiket Terakhir","Status Tiket","Sticker Berlaku s.d.","Sisa Hari","Jumlah Gagal"].concat(o)];t.alat.forEach(function(t){var e=[t.intStatus,t.intKat,t.intDetail];"Sudah"===t.kelompok?s.push([t.lambung,t.polisi,t.brand,t.model,t.kat,t.tipe,t.dept,t.div,t.sticker,t.pengajuan,t.closedNo,p(t.closedTgl),p(t.ditutup),p(t.berlaku),t.sisa,t.alasan].concat(e)):d.push([t.lambung,t.polisi,t.brand,t.model,t.kat,t.tipe,t.dept,t.alasan,t.tiketNo,k(t.tiketSt),p(t.berlaku),t.sisa,t.jmlGagal].concat(e))});var m=[["Tanggal","Sumber","Vehicle Number","No. Tiket","Equipment Category","Brand","Model","Jenis Sticker","Hasil","Temuan / Alasan","Kategori Temuan","Oleh","Status Tiket Sekarang"]];t.gagal.forEach(function(t){m.push([p(t.tgl),t.sumber,t.lambung,t.no,t.kat,t.brand,t.model,t.sticker,t.hasil,t.temuan,t.katTemuan.join(", "),t.oleh,t.stSekarang])});var c=[["Kategori Temuan","Jumlah"]];T(t.tren.kat).forEach(function(t){c.push(t)}),c.push([],["Hasil","Jumlah"]),T(t.tren.hasil).forEach(function(t){c.push(t)}),c.push([],["Equipment Category","Jumlah kejadian"]),T(t.tren.katAlat).forEach(function(t){c.push(t)}),c.push([],["Unit paling sering gagal","Jumlah kejadian"]),T(t.tren.unit).slice(0,15).forEach(function(t){c.push(t)});var g=Object.keys(t.tren.bulan).sort(),h=T(t.tren.kat).map(function(t){return t[0]});g.length&&(c.push([],["Bulan"].concat(h)),g.forEach(function(e){c.push([e].concat(h.map(function(a){return t.tren.bulan[e][a]||0})))}));var f=[["No. Tiket","Vehicle Number","Equipment Category","Tgl Dibuat","Status Tiket","Status Approval"].concat(i.map(function(t){return t[1]}))];t.tiket.forEach(function(t){f.push([t.no,t.lambung,t.kat,p(t.dibuat),t.stLabel,t.apStatus].concat(i.map(function(e){return t.ap[e[0]]||"-"})))});var b=[["Vehicle Number","No. Tiket","Dept Custodian","Divisi Custodian","Equipment Category","Tgl Pelaksanaan Commissioning","Model","Brand","Sticker Validity","Pengajuan Baru / Perpanjangan","Jenis Sticker","Status Tiket","Status Approval"].concat(o)];t.proses.forEach(function(t){b.push([t.lambung,t.no,t.dept,t.div,t.kat,p(t.tgl),t.model,t.brand,p(t.berlaku),t.pengajuan,t.sticker,t.stLabel,t.apStatus,t.intStatus,t.intKat,t.intDetail])}),t.calon.forEach(function(t){b.push([t.lambung,"",t.dept,t.div,t.kat,"",t.model,t.brand,p(t.berlaku),"","","Belum diajukan di portal","",t.intStatus,t.intKat,t.intDetail])});var v=[["No. Tiket","Vehicle Number","No. Polisi","Brand","Model","Equipment Category","Tipe","Dept Custodian","Divisi Custodian","Tgl Commissioning","Lokasi","Status","Pengajuan","Jenis Sticker","Sticker Berlaku s.d.","Tgl Dibuat","Tgl Closed","Odometer/HM","Status Approval","Jumlah Gagal","Diajukan oleh"]];t.tiket.forEach(function(t){v.push([t.no,t.lambung,t.polisi,t.brand,t.model,t.kat,t.tipe,t.dept,t.div,p(t.tgl),t.lok,t.stLabel,t.pengajuan,t.sticker,p(t.berlaku),p(t.dibuat),p(t.ditutup),t.odo,t.apStatus,t.jmlGagal,t.oleh])});var S=[["Tanggal","Vehicle Number","No. Polisi","Brand","Model","Equipment Category","Dept Custodian","Status Internal","Kategori Temuan","Detail Temuan","Dicatat oleh","Status di Portal"]];return t.internal.slice().sort(function(t,e){return l(t.tgl)<l(e.tgl)?1:-1}).forEach(function(e){var a=t.alat.filter(function(t){return t.k===u(e.lambung)})[0]||{};S.push([p(e.tgl),e.lambung,e.polisi||a.polisi,e.brand||a.brand,e.model||a.model,e.kat||a.kat,e.dept||a.dept,e.status,e.katTemuan,e.detail,e.oleh,a.diPortal?"Sudah"===a.kelompok?"Sudah commissioning":a.alasan:"Belum ada di portal"])}),{sheets:[{name:"Ringkasan",rows:n,widths:[44,14]},{name:"Sudah Commissioning",rows:s,widths:[14,13,13,16,22,16,26,18,13,13,15,13,12,13,9,28,16,22,40]},{name:"Belum Commissioning",rows:d,widths:[14,13,13,16,22,16,26,38,15,26,13,9,9,16,22,40]},{name:"Tidak Lulus",rows:m,widths:[12,9,14,15,22,13,16,13,26,60,30,26,24]},{name:"Tren Temuan",rows:c,widths:[30,12,12,12,12,12,12,12,12,12,12,12,12,12,12]},{name:"Status Approval",rows:f,widths:[15,14,22,12,26,40,18,12,16,22]},{name:"Pengajuan Proses",rows:b,widths:[14,15,26,18,22,14,16,13,13,14,13,26,36,16,22,40]},{name:"Internal Precomm",rows:S,widths:[12,14,13,13,16,22,26,14,22,50,20,34]},{name:"Semua Tiket",rows:v,widths:[15,14,13,13,16,22,16,26,18,13,20,26,13,13,13,12,12,11,36,9,26]}]}},xlsx:function(t){var e="http://schemas.openxmlformats.org/",a=t.sheets,n=[],i='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="'+e+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>';a.forEach(function(t,e){i+='<Override PartName="/xl/worksheets/sheet'+(e+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'}),n.push({name:"[Content_Types].xml",data:i+"</Types>"}),n.push({name:"_rels/.rels",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="'+e+'package/2006/relationships"><Relationship Id="rId1" Type="'+e+'officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'});var r='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="'+e+'spreadsheetml/2006/main" xmlns:r="'+e+'officeDocument/2006/relationships"><sheets>',o='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="'+e+'package/2006/relationships">';a.forEach(function(t,a){r+='<sheet name="'+E(t.name)+'" sheetId="'+(a+1)+'" r:id="rId'+(a+1)+'"/>',o+='<Relationship Id="rId'+(a+1)+'" Type="'+e+'officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(a+1)+'.xml"/>',n.push({name:"xl/worksheets/sheet"+(a+1)+".xml",data:C(t,a>0)})}),o+='<Relationship Id="rId'+(a.length+1)+'" Type="'+e+'officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';var l="";return a.forEach(function(t,e){if(e>0&&t.rows.length>1){var a=t.rows[0].length;l+='<definedName name="_xlnm._FilterDatabase" localSheetId="'+e+'" hidden="1">\''+E(t.name)+"'!$A$1:$"+w(a-1)+"$"+t.rows.length+"</definedName>"}}),n.push({name:"xl/workbook.xml",data:r+"</sheets>"+(l?"<definedNames>"+l+"</definedNames>":"")+"</workbook>"}),n.push({name:"xl/_rels/workbook.xml.rels",data:o}),n.push({name:"xl/styles.xml",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="'+e+'spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="dd/mm/yyyy"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0F172A"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs></styleSheet>'}),x(n)},key:u,kategoriTemuan:h,KATEGORI:o.map(function(t){return t[0]}).concat(["Lainnya"]),APPROVER:i,labelSt:k,todayWita:c}}();"undefined"!=typeof module&&(module.exports=CommCore);
+</script>
+<script>
+(function(){
+'use strict';
+var C=CommCore,D=null,H=null,tab='ring',tok=sessionStorage.getItem('commTok')||'',flt={};
+var $=function(s){return document.querySelector(s)};
+function gs(fn){var a=[].slice.call(arguments,1);return new Promise(function(ok,no){if(!(window.google&&google.script&&google.script.run))return no(Error('Server tidak terhubung.'));var r=google.script.run.withSuccessHandler(ok).withFailureHandler(no);r[fn].apply(r,a)})}
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast(t,ms){var e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(function(){e.style.display='none'},ms||3500)}
+function tgl(v){if(!v)return'';var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(v);return m?m[3]+'/'+m[2]+'/'+m[1]:esc(v)}
+function pill(t,k){return '<span class="pill p-'+k+'">'+esc(t)+'</span>'}
+function stPill(t){t=t||'';if(/^Closed/.test(t))return pill('✓ '+t,'good');if(/Reject|Fail/.test(t))return pill('✕ '+t,'crit');if(!t)return '';return pill('… '+t,'warn')}
+function intPill(t){if(!t)return '';return /tidak/i.test(t)?pill('✕ '+t,'crit'):pill('✓ '+t,'good')}
+function apPill(t){if(!t)return'';return t==='Lengkap'?pill('✓ Lengkap','good'):/^Ditolak/.test(t)?pill('✕ '+t,'crit'):pill('… '+t,'warn')}
+function sisaPill(a){if(a.sisa==='')return '';return a.sisa<0?pill(a.sisa+' hari','crit'):a.sisa<=30?pill(a.sisa+' hari','warn'):esc(a.sisa)}
+
+function load(fresh){
+  return gs(fresh?'segarkan':'muatSemua').then(function(s){
+    var j=JSON.parse(s);D={tiket:j.portal.tiket||[],alat:j.portal.alat||[],sync:j.portal.sync||'',internal:j.internal||[]};hitung();
+  }).catch(function(e){$('#isi').innerHTML='<div class="empty">Gagal memuat: '+esc(e.message||e)+'</div>'});
+}
+function hitung(){
+  H=C.olah(D,{});
+  $('#sync').textContent=D.sync?('Data portal per '+D.sync+' · '+H.stats.alat+' alat · '+H.stats.internal+' catatan internal'):'Belum ada data portal. Klik tombol "Ambil Data Commissioning" di portal HSES.';
+  var o=function(id,arr){$(id).innerHTML=arr.filter(Boolean).sort().map(function(v){return '<option value="'+esc(v)+'">'}).join('')};
+  var u=function(f){var s={};H.alat.forEach(function(a){if(a[f])s[a[f]]=1});return Object.keys(s)};
+  o('#dlLam',u('lambung'));o('#dlKat',u('kat'));o('#dlDept',u('dept'));o('#dlDiv',u('div'));
+  render();
+}
+
+var TABS=[['ring','Ringkasan'],['sudah','Sudah'],['belum','Belum'],['gagal','Tidak Lulus'],['tren','Tren Temuan'],['apr','Approval'],['proses','Pengajuan'],['int','Internal Precomm']];
+function nav(){$('#tabs').innerHTML=TABS.map(function(t){return '<button data-t="'+t[0]+'" class="'+(t[0]===tab?'on':'')+'">'+t[1]+(cnt(t[0])!==''?' ('+cnt(t[0])+')':'')+'</button>'}).join('');
+  [].forEach.call(document.querySelectorAll('#tabs button'),function(b){b.onclick=function(){tab=b.dataset.t;flt={};render()}});var on=$('#tabs .on'),nv=$('#tabs');if(on&&nv.scrollWidth>nv.clientWidth)nv.scrollLeft=Math.max(0,on.offsetLeft-nv.clientWidth/2+on.offsetWidth/2)}
+function cnt(t){if(!H)return'';var s=H.stats;return {sudah:s.sudah,belum:s.belum,gagal:H.gagal.length,proses:H.proses.length+H.calon.length,int:s.internal}[t]==null?'':{sudah:s.sudah,belum:s.belum,gagal:H.gagal.length,proses:H.proses.length+H.calon.length,int:s.internal}[t]}
+
+function bars(obj,lim){var e=Object.keys(obj).map(function(k){return[k,obj[k]]}).sort(function(a,b){return b[1]-a[1]});if(lim)e=e.slice(0,lim);if(!e.length)return '<div class="note">Belum ada data.</div>';
+  var mx=e[0][1]||1;return '<div class="bars">'+e.map(function(r){return '<div class="row" title="'+esc(r[0])+': '+r[1]+'"><div class="lb">'+esc(r[0])+'</div><div class="t"><div class="f" style="width:'+(100*r[1]/mx)+'%"></div></div><div class="v">'+r[1]+'</div></div>'}).join('')+'</div>'}
+function kpi(n,l,i,go){return '<div class="kpi" data-go="'+(go||'')+'"><div class="n">'+n+'</div><div class="l">'+l+'</div>'+(i?'<div class="i">'+i+'</div>':'')+'</div>'}
+
+function render(){
+  nav();if(!H)return;var s=H.stats,el=$('#isi');
+  if(tab==='ring'){
+    el.innerHTML='<div class="kpis">'+
+      kpi(s.alat,'Total alat (portal + internal)','',"")+
+      kpi(s.sudah,'Sudah commissioning','<span style="color:#065f16">✓ sticker berlaku</span>','sudah')+
+      kpi(s.habis30,'Sticker habis ≤ 30 hari','<span style="color:#7a4f00">! segera perpanjang</span>','sudah')+
+      kpi(s.belum,'Belum commissioning','<span style="color:#9b1c1c">✕ belum / habis</span>','belum')+
+      kpi(H.proses.length,'Tiket sedang proses','… di portal','proses')+
+      kpi(s.gagal,'Kejadian tidak lulus (portal)','✕ riwayat ditolak','gagal')+
+      kpi(s.intLulus+' / '+s.intTidak,'Internal lulus / tidak lulus',s.internal+' catatan','int')+
+      '</div><div class="grid2">'+
+      '<div class="box"><h3>Belum commissioning, per alasan</h3>'+bars(s.perAlasan)+'</div>'+
+      '<div class="box"><h3>Jenis sticker (Sticker Request)</h3>'+bars(s.perSticker)+'</div>'+
+      '<div class="box"><h3>Tiket per status</h3>'+bars(s.perStatus)+'</div>'+
+      '<div class="box"><h3>Kategori temuan tidak lulus</h3>'+bars(H.tren.kat,8)+'</div>'+
+      '<div class="box"><h3>Status approval tiket</h3>'+bars(s.perApproval)+'</div>'+
+      '<div class="box"><h3>Alat per equipment category</h3>'+bars(s.perKat)+'</div>'+
+      '</div>';
+    [].forEach.call(el.querySelectorAll('.kpi'),function(k){k.onclick=function(){if(k.dataset.go){tab=k.dataset.go;render()}}});
+    return;
+  }
+  if(tab==='tren'){
+    var bl=Object.keys(H.tren.bulan).sort(),ks=Object.keys(H.tren.kat).sort(function(a,b){return H.tren.kat[b]-H.tren.kat[a]}),mx=1;
+    bl.forEach(function(b){ks.forEach(function(k){mx=Math.max(mx,H.tren.bulan[b][k]||0)})});
+    var ramp=['#cce3fd','#9dc8f7','#6aabf1','#338ced','#2370cd','#1757ac'];
+    var heat=bl.length?'<div class="tbl"><table class="heat"><thead><tr><th>Bulan</th>'+ks.map(function(k){return '<th>'+esc(k)+'</th>'}).join('')+'<th>Total</th></tr></thead><tbody>'+bl.map(function(b){var tot=0;return '<tr><td>'+b+'</td>'+ks.map(function(k){var v=H.tren.bulan[b][k]||0;tot+=v;var c=v?ramp[Math.min(5,Math.ceil(5*v/mx))]:'';return '<td title="'+esc(k)+' '+b+': '+v+'" style="'+(c?'background:'+c+';':'')+(v&&Math.ceil(5*v/mx)>=3?'color:#fff;':'')+'">'+(v||'')+'</td>'}).join('')+'<td><b>'+tot+'</b></td></tr>'}).join('')+'</tbody></table></div>':'<div class="note">Belum ada temuan.</div>';
+    el.innerHTML='<p class="note">Temuan diambil dari riwayat "History Reject" portal dan dari catatan precommissioning internal yang tidak lulus. Kategori ditentukan otomatis dari kata kunci; satu temuan bisa masuk lebih dari satu kategori.</p><div class="grid2">'+
+      '<div class="box"><h3>Kategori temuan</h3>'+bars(H.tren.kat)+'</div>'+
+      '<div class="box"><h3>Hasil</h3>'+bars(H.tren.hasil)+'</div>'+
+      '<div class="box"><h3>Per equipment category</h3>'+bars(H.tren.katAlat)+'</div>'+
+      '<div class="box"><h3>Unit paling sering tidak lulus</h3>'+bars(H.tren.unit,10)+'</div>'+
+      '</div><div class="box" style="margin-top:16px"><h3>Tren per bulan</h3>'+heat+'</div>';
+    return;
+  }
+  var cfg=TBL[tab];if(!cfg)return;
+  var rows=cfg.rows();
+  el.innerHTML='<div class="tools"><input id="q" placeholder="Cari vehicle number, model, temuan…" value="'+esc(flt.q||'')+'" style="min-width:240px">'+
+    (cfg.filt||[]).map(function(f,i){var s={};rows.forEach(function(r){var v=f[1](r);if(v)s[v]=1});return '<select data-f="'+i+'"><option value="">'+f[0]+': semua</option>'+Object.keys(s).sort().map(function(v){return '<option'+(flt['f'+i]===v?' selected':'')+'>'+esc(v)+'</option>'}).join('')+'</select>'}).join('')+
+    (cfg.add?'<button class="pri" id="bAdd">+ Tambah Alat</button>':'')+'<span class="cnt" id="cnt"></span></div>'+(cfg.note?'<p class="note">'+cfg.note+'</p>':'')+'<div class="tbl" id="tb"></div>';
+  function draw(){
+    var q=(flt.q||'').toLowerCase(),f=rows.filter(function(r){if(q&&JSON.stringify(r).toLowerCase().indexOf(q)<0)return false;return (cfg.filt||[]).every(function(x,i){return !flt['f'+i]||x[1](r)===flt['f'+i]})});
+    if(flt.sort!=null){var sc=cfg.cols[flt.sort][2]||function(){return ''};f=f.slice().sort(function(a,b){var x=sc(a),y=sc(b);return (x>y?1:x<y?-1:0)*(flt.dir||1)})}
+    $('#cnt').textContent=f.length+' baris';
+    $('#tb').innerHTML=f.length?'<table><thead><tr>'+cfg.cols.map(function(c,i){return '<th data-i="'+i+'">'+c[0]+(flt.sort===i?(flt.dir>0?' ▲':' ▼'):'')+'</th>'}).join('')+'</tr></thead><tbody>'+f.map(function(r,ri){return '<tr data-r="'+rows.indexOf(r)+'">'+cfg.cols.map(function(c){return '<td data-l="'+esc(c[0])+'"'+(c[3]?' class="'+c[3]+'"':'')+'>'+c[1](r)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>':'<div class="empty">Tidak ada data.</div>';
+    [].forEach.call(document.querySelectorAll('#tb th'),function(th){th.onclick=function(){var i=+th.dataset.i;flt.dir=flt.sort===i?-(flt.dir||1):1;flt.sort=i;draw()}});
+    if(cfg.click)[].forEach.call(document.querySelectorAll('#tb tbody tr'),function(tr){tr.style.cursor='pointer';tr.onclick=function(){cfg.click(rows[+tr.dataset.r])}});
+  }
+  $('#q').oninput=function(){flt.q=this.value;draw()};
+  [].forEach.call(el.querySelectorAll('select[data-f]'),function(s){s.onchange=function(){flt['f'+s.dataset.f]=s.value;draw()}});
+  if(cfg.add)$('#bAdd').onclick=function(){buka(null)};
+  draw();
+}
+function txt(f){return function(r){return esc(r[f])}}
+function raw(f){return function(r){return r[f]==null?'':r[f]}}
+var INTC=[['Status Internal',function(r){return intPill(r.intStatus)},raw('intStatus')],['Kategori Temuan Internal',txt('intKat'),raw('intKat')],['Detail Temuan Internal',function(r){return esc(r.intDetail).replace(/\n/g,'<br>')},raw('intDetail'),'w']];
+var klikAlat=function(a){buka(null,a.lambung)};
+var TBL={
+  sudah:{rows:function(){return H.alat.filter(function(a){return a.kelompok==='Sudah'})},filt:[['Kategori',function(r){return r.kat}],['Sticker',function(r){return r.sticker}]],click:klikAlat,
+    note:'Alat dengan tiket Commissioning CLOSED dan sticker masih berlaku. Klik baris untuk menambah catatan precommissioning internal.',
+    cols:[['Vehicle Number',function(r){return '<b>'+esc(r.lambung)+'</b>'},raw('lambung')],['No. Polisi',txt('polisi'),raw('polisi')],['Brand',txt('brand'),raw('brand')],['Model',txt('model'),raw('model')],['Equipment Category',txt('kat'),raw('kat')],['Dept Custodian',txt('dept'),raw('dept')],['Jenis Sticker',txt('sticker'),raw('sticker')],['Pengajuan',txt('pengajuan'),raw('pengajuan')],['Tiket Lulus',txt('closedNo'),raw('closedNo')],['Tgl Commissioning',function(r){return tgl(r.closedTgl)},raw('closedTgl')],['Berlaku s.d.',function(r){return tgl(r.berlaku)},raw('berlaku')],['Sisa Hari',sisaPill,raw('sisa')]].concat(INTC)},
+  belum:{rows:function(){return H.alat.filter(function(a){return a.kelompok==='Belum'})},filt:[['Alasan',function(r){return r.alasan}],['Kategori',function(r){return r.kat}]],click:klikAlat,
+    note:'Alat yang belum pernah diajukan, sticker sudah habis, sedang diproses, atau ditolak. Klik baris untuk menambah catatan precommissioning internal.',
+    cols:[['Vehicle Number',function(r){return '<b>'+esc(r.lambung)+'</b>'},raw('lambung')],['No. Polisi',txt('polisi'),raw('polisi')],['Brand',txt('brand'),raw('brand')],['Model',txt('model'),raw('model')],['Equipment Category',txt('kat'),raw('kat')],['Alasan',function(r){return pill(r.alasan,/proses/.test(r.alasan)?'warn':/internal/.test(r.alasan)?'mute':'crit')},raw('alasan')],['Tiket Terakhir',txt('tiketNo'),raw('tiketNo')],['Status Tiket',function(r){return stPill(C.labelSt(r.tiketSt))},raw('tiketSt')],['Berlaku s.d.',function(r){return tgl(r.berlaku)},raw('berlaku')],['Jml Gagal',txt('jmlGagal'),raw('jmlGagal')]].concat(INTC)},
+  gagal:{rows:function(){return H.gagal},filt:[['Sumber',function(r){return r.sumber}],['Hasil',function(r){return r.hasil}],['Kategori alat',function(r){return r.kat}]],
+    cols:[['Tanggal',function(r){return tgl(r.tgl)},raw('tgl')],['Sumber',txt('sumber'),raw('sumber')],['Vehicle Number',function(r){return '<b>'+esc(r.lambung)+'</b>'},raw('lambung')],['No. Tiket',txt('no'),raw('no')],['Equipment Category',txt('kat'),raw('kat')],['Model',txt('model'),raw('model')],['Jenis Sticker',txt('sticker'),raw('sticker')],['Hasil',function(r){return pill(r.hasil,/administrasi|hadir/.test(r.hasil)?'warn':'crit')},raw('hasil')],['Temuan / Alasan',function(r){return esc(r.temuan).replace(/\n/g,'<br>')},raw('temuan'),'w'],['Kategori Temuan',function(r){return esc(r.katTemuan.join(', '))},function(r){return r.katTemuan.join(',')}],['Oleh',txt('oleh'),raw('oleh')],['Status Tiket Sekarang',function(r){return stPill(r.stSekarang)},raw('stSekarang')]]},
+  apr:{rows:function(){return H.tiket},filt:[['Approval',function(r){return /^Menunggu/.test(r.apStatus)?'Menunggu':/^Ditolak/.test(r.apStatus)?'Ditolak':r.apStatus}],['Status',function(r){return r.stLabel}]],
+    cols:[['No. Tiket',txt('no'),raw('no')],['Vehicle Number',function(r){return '<b>'+esc(r.lambung)+'</b>'},raw('lambung')],['Equipment Category',txt('kat'),raw('kat')],['Tgl Dibuat',function(r){return tgl(r.dibuat)},raw('dibuat')],['Status Tiket',function(r){return stPill(r.stLabel)},raw('stLabel')],['Status Approval',function(r){return apPill(r.apStatus)},raw('apStatus')]].concat(C.APPROVER.map(function(p){return [p[1],function(r){var v=r.ap[p[0]]||'-';return v==='APPROVED'?'✓ APPROVED':/DECLIN|REJECT/.test(v)?'✕ '+esc(v):esc(v)},function(r){return r.ap[p[0]]||''}]}))},
+  proses:{rows:function(){return H.proses.concat(H.calon.map(function(a){return {lambung:a.lambung,no:'',dept:a.dept,div:a.div,kat:a.kat,tgl:'',model:a.model,brand:a.brand,berlaku:a.berlaku,pengajuan:'',sticker:'',stLabel:'Belum diajukan di portal',apStatus:'',intStatus:a.intStatus,intKat:a.intKat,intDetail:a.intDetail}}))},
+    filt:[['Status',function(r){return r.stLabel}],['Sticker',function(r){return r.sticker}]],click:klikAlat,
+    note:'Alat yang sudah diajukan dan sedang proses di portal, ditambah alat dari catatan internal yang belum diajukan. Kolom kosong berarti datanya belum ada.',
+    cols:[['Vehicle Number',function(r){return '<b>'+esc(r.lambung)+'</b>'},raw('lambung')],['No. Tiket',txt('no'),raw('no')],['Dept Custodian',txt('dept'),raw('dept')],['Divisi Custodian',txt('div'),raw('div')],['Equipment Category',txt('kat'),raw('kat')],['Tgl Pelaksanaan Commissioning',function(r){return tgl(r.tgl)},raw('tgl')],['Model',txt('model'),raw('model')],['Brand',txt('brand'),raw('brand')],['Sticker Validity',function(r){return tgl(r.berlaku)},raw('berlaku')],['Baru / Perpanjangan',txt('pengajuan'),raw('pengajuan')],['Jenis Sticker',txt('sticker'),raw('sticker')],['Status Tiket',function(r){return /Belum diajukan/.test(r.stLabel)?pill(r.stLabel,'mute'):stPill(r.stLabel)},raw('stLabel')],['Status Approval',function(r){return apPill(r.apStatus)},raw('apStatus')]].concat(INTC)},
+  int:{rows:function(){var m={};H.alat.forEach(function(a){m[a.k]=a});return H.internal.map(function(r){var a=m[C.key(r.lambung)]||{};return Object.assign({},r,{_p:a.diPortal?(a.kelompok==='Sudah'?'Sudah commissioning':a.alasan):'Belum ada di portal'})}).sort(function(a,b){return a.tgl<b.tgl?1:-1})},
+    filt:[['Status',function(r){return r.status}]],add:true,click:function(r){buka(r)},
+    note:'Catatan precommissioning internal. Data tersambung otomatis ke data portal lewat Vehicle Number setiap kali tombol "Ambil Data Commissioning" dijalankan. Klik baris untuk mengubah.',
+    cols:[['Tanggal',function(r){return tgl(r.tgl)},raw('tgl')],['Vehicle Number',function(r){return '<b>'+esc(r.lambung)+'</b>'},raw('lambung')],['No. Polisi',txt('polisi'),raw('polisi')],['Model',txt('model'),raw('model')],['Equipment Category',txt('kat'),raw('kat')],['Dept Custodian',txt('dept'),raw('dept')],['Status Internal',function(r){return intPill(r.status)},raw('status')],['Kategori Temuan',txt('katTemuan'),raw('katTemuan')],['Detail Temuan',function(r){return esc(r.detail).replace(/\n/g,'<br>')},raw('detail'),'w'],['Dicatat oleh',txt('oleh'),raw('oleh')],['Status di Portal',function(r){return esc(r._p)},raw('_p')]]}
+};
+
+/* ---------- form Tambah Alat ---------- */
+$('#fKt').innerHTML=C.KATEGORI.map(function(k){return '<label><input type="checkbox" value="'+esc(k)+'"> '+esc(k)+'</label>'}).join('');
+function isiDariPortal(force){
+  var a=H&&H.alat.filter(function(x){return x.k===C.key($('#fLam').value)&&x.diPortal})[0];
+  $('#fAuto').textContent=a?'✓ ditemukan di portal, data alat terisi otomatis':($('#fLam').value?'Belum ada di portal. Akan tersambung otomatis begitu diajukan.':'');
+  if(!a)return;[['#fPol','polisi'],['#fKat','kat'],['#fBrand','brand'],['#fModel','model'],['#fDept','dept'],['#fDiv','div']].forEach(function(p){if(force||!$(p[0]).value)$(p[0]).value=a[p[1]]||''});
+}
+$('#fLam').oninput=function(){isiDariPortal(false)};
+function buka(r,lam){
+  if(!tok){minta(function(){buka(r,lam)});return}
+  r=r||{};$('#dT').textContent=r.id?'Ubah Catatan Precommissioning':'Tambah Alat – Precommissioning Internal';
+  $('#fId').value=r.id||'';$('#fLam').value=r.lambung||lam||'';$('#fTgl').value=r.tgl||C.todayWita();$('#fPol').value=r.polisi||'';$('#fKat').value=r.kat||'';
+  $('#fBrand').value=r.brand||'';$('#fModel').value=r.model||'';$('#fDept').value=r.dept||'';$('#fDiv').value=r.div||'';$('#fDet').value=r.detail||'';$('#fOleh').value=r.oleh||localStorage.getItem('commOleh')||'';
+  [].forEach.call(document.querySelectorAll('input[name=fSt]'),function(x){x.checked=x.value===r.status});
+  var kt=(r.katTemuan||'').split(/\s*[,;]\s*/);[].forEach.call(document.querySelectorAll('#fKt input'),function(x){x.checked=kt.indexOf(x.value)>=0});
+  $('#dHapus').style.display=r.id?'':'none';isiDariPortal(false);$('#dlg').showModal();
+}
+$('#dX').onclick=$('#dBatal').onclick=function(){$('#dlg').close()};
+$('#frm').onsubmit=function(ev){
+  ev.preventDefault();var st=document.querySelector('input[name=fSt]:checked');
+  var rec={id:$('#fId').value,lambung:$('#fLam').value,tgl:$('#fTgl').value,polisi:$('#fPol').value,kat:$('#fKat').value,brand:$('#fBrand').value,model:$('#fModel').value,dept:$('#fDept').value,div:$('#fDiv').value,status:st?st.value:'',
+    katTemuan:[].filter.call(document.querySelectorAll('#fKt input'),function(x){return x.checked}).map(function(x){return x.value}).join(', '),detail:$('#fDet').value,oleh:$('#fOleh').value};
+  if(!rec.status){toast('Pilih status: Lulus atau Tidak Lulus.');return}
+  if(rec.status==='Tidak Lulus'&&!rec.detail.trim()){toast('Isi detail temuan untuk alat yang tidak lulus.');return}
+  if(rec.status==='Tidak Lulus'&&!rec.katTemuan){rec.katTemuan=C.kategoriTemuan(rec.detail).join(', ')}
+  localStorage.setItem('commOleh',rec.oleh);$('#dSimpan').disabled=true;
+  gs('simpanInternal',tok,rec).then(function(list){D.internal=list;$('#dlg').close();toast('Tersimpan.');hitung()}).catch(gagal).then(function(){$('#dSimpan').disabled=false});
+};
+$('#dHapus').onclick=function(){var b=$('#dHapus');if(b.textContent!=='Yakin hapus?'){b.textContent='Yakin hapus?';setTimeout(function(){b.textContent='Hapus'},4000);return}b.textContent='Hapus';gs('hapusInternal',tok,$('#fId').value).then(function(list){D.internal=list;$('#dlg').close();toast('Dihapus.');hitung()}).catch(gagal)};
+function gagal(e){var m=String(e&&e.message||e);if(/SESI/.test(m)){tok='';sessionStorage.removeItem('commTok');akun()}toast(m.replace(/^.*SESI: /,''),5000)}
+var lanjutPin=null;function minta(lanjut){lanjutPin=lanjut||null;$('#pin').value='';$('#dPin').showModal();$('#pin').focus()}
+$('#pBatal').onclick=function(){$('#dPin').close()};
+$('#fPin').onsubmit=function(ev){ev.preventDefault();gs('masuk',$('#pin').value).then(function(t){tok=t;sessionStorage.setItem('commTok',t);akun();$('#dPin').close();toast('Berhasil masuk.');if(lanjutPin)lanjutPin()}).catch(gagal)};
+function akun(){$('#bMasuk').textContent=tok?'Keluar admin':'Masuk admin'}
+$('#bMasuk').onclick=function(){if(tok){tok='';sessionStorage.removeItem('commTok');akun();toast('Sudah keluar.')}else minta()};
+$('#bSeg').onclick=function(){toast('Memuat ulang…');load(true).then(function(){toast('Data terbaru sudah dimuat.')})};
+$('#bXls').onclick=function(){if(!H)return;var w=new Date(Date.now()+8*3600000).toISOString().slice(0,16).replace('T','_').replace(':','');
+  var blob=new Blob([C.xlsx(C.excel(H,{stamp:D.sync}))],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Laporan_Commissioning_TRIWISNNA_'+w+'.xlsx';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000)};
+akun();
+if(tok)gs('cekSesi',tok).catch(function(){tok='';sessionStorage.removeItem('commTok');akun()});
+load(false);
+})();
+</script>
+<div id="instBox" class="instm" hidden><div class="instb" role="dialog" aria-modal="true" aria-labelledby="instH"><h2 id="instH">Pasang di HP</h2><div id="instIsi"></div><button type="button" id="instX" class="instok">Mengerti</button></div></div>
+<script>
+(function(){
+  var b=document.getElementById('instBtn'),box=document.getElementById('instBox');if(!b||!box)return;
+  var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
+  var inApp=/FBAN|FBAV|Instagram|Line\/|WhatsApp|; wv\)/.test(ua);
+  if((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone)b.hidden=true;
+  var steps=ios?['Buka link aplikasi ini di <b>Safari</b> (bukan dari dalam WhatsApp atau aplikasi lain).','Ketuk tombol <b>Bagikan</b> (kotak dengan panah ke atas) di bawah layar.','Gulir lalu pilih <b>Tambah ke Layar Utama</b>, kemudian ketuk <b>Tambah</b>.']
+    :and?['Buka link aplikasi ini di <b>Chrome</b> (bukan dari dalam WhatsApp atau aplikasi lain).','Ketuk <b>⋮</b> di pojok kanan atas Chrome.','Pilih <b>Tambahkan ke layar utama</b> (atau <b>Instal aplikasi</b>), lalu ketuk <b>Tambahkan</b>.']
+    :['Kirim link aplikasi ini ke HP Anda, lalu buka di Chrome (Android) atau Safari (iPhone).','Android: ketuk <b>⋮</b> → <b>Tambahkan ke layar utama</b>. iPhone: ketuk <b>Bagikan</b> → <b>Tambah ke Layar Utama</b>.','Di komputer, Chrome juga bisa: ikon <b>⋮</b> → <b>Transmisikan, simpan, dan bagikan</b> → <b>Buat pintasan</b>.'];
+  var html='<ol>'+steps.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol>'+(inApp?'<p class="instw">Halaman ini sedang dibuka di dalam aplikasi lain. Ketuk menu aplikasi itu lalu pilih <b>Buka di browser</b> dulu.</p>':'')+'<p class="instn">Ikon aplikasi akan muncul di layar HP. Sekali ketuk langsung membuka dashboard, tanpa mengetik alamat.</p>';
+  document.getElementById('instIsi').innerHTML=html;
+  var tutup=function(){box.hidden=true;b.focus()};
+  b.onclick=function(){box.hidden=false;document.getElementById('instX').focus()};
+  document.getElementById('instX').onclick=tutup;
+  box.onclick=function(e){if(e.target===box)tutup()};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!box.hidden)tutup()});
+})();
+</script>
+</body>
+</html>
