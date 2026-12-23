@@ -491,7 +491,7 @@ $('#dLembarBtn').onclick=function(){if(!F)return;var L=susunLembar();if(!F.lambu
 $('#lmX').onclick=function(){$('#dLembar').close()};
 $('#lmCetak').onclick=function(){window.print()};
 $('#lmSalin').onclick=function(){var t=teksLembar(LM);(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('Teks temuan tersalin. Tempel di WhatsApp atau email.')}).catch(function(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Teks temuan tersalin.')}catch(e){toast('Tidak bisa menyalin.')}ta.remove()})};
-$('#lmWa').onclick=function(){var t=teksLembar(LM);if(navigator.share){navigator.share({text:t}).catch(function(){})}else window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')};
+$('#lmWa').onclick=function(){var t=teksLembar(LM),u='https://wa.me/?text='+encodeURIComponent(t);var w=window.open(u,'_blank');if(w)try{w.opener=null}catch(e){}if(!w&&!/Android|iPhone|iPad/i.test(navigator.userAgent))toast('Jika WhatsApp tidak terbuka, izinkan pop-up untuk halaman ini atau pakai Salin teks.',6000)};
 
 /* draf otomatis: isian tidak hilang walau aplikasi tertutup */
 function bacaForm(){['lambung:#fLam','tgl:#fTgl','polisi:#fPol','kat:#fKat','brand:#fBrand','model:#fModel','dept:#fDept','div:#fDiv','umum:#fUmum','oleh:#fOleh','detailManual:#fDet'].forEach(function(p){var x=p.split(':');F[x[0]]=$(x[1]).value});
