@@ -1,6 +1,6 @@
 /* Service worker: tampilan dibuka dari simpanan HP (cepat, tetap terbuka saat sinyal hilang),
    lalu diperbarui diam-diam di latar belakang. Panggilan ke Apps Script tidak pernah disimpan di sini. */
-var CACHE = 'app-comm-e7c5ff5374', LIB = 'lib-v1'; // LIB: pustaka suara offline (tetap disimpan walau app diperbarui)
+var CACHE = 'app-comm-e098caa735', LIB = 'lib-v1'; // LIB: pustaka suara offline (tetap disimpan walau app diperbarui)
 var ASET = ['./', './index.html', './pwa.js', './config.js', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASET); })); self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
