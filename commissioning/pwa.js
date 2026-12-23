@@ -4,6 +4,25 @@
 (function () {
   'use strict';
   var APP = window.PWA_APP || 'app';
+  // Muat ulang bersih: hapus simpanan tampilan (service worker & cache) TANPA menghapus data/catatan offline di HP
+  function bersihkan() {
+    var tugas = [];
+    if ('serviceWorker' in navigator) tugas.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }));
+    if (window.caches) tugas.push(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return /^app-/.test(k); }).map(function (k) { return caches.delete(k); })); }));
+    return Promise.all(tugas).catch(function () {}).then(function () { location.replace(location.pathname + '?v=' + Date.now()); });
+  }
+  if (/[?&]reset=1/.test(location.search)) { bersihkan(); return; }
+  window.pwaBersihkan = bersihkan;
+  // Tampilkan galat di layar supaya bisa difoto (bukan layar kosong)
+  window.addEventListener('error', function (e) {
+    if (!e || !e.message || document.getElementById('pwaGalat')) return;
+    var d = document.createElement('div'); d.id = 'pwaGalat';
+    d.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#7F1D1D;color:#fff;font:13px/1.4 Arial,sans-serif;padding:10px 12px;border-radius:8px';
+    d.textContent = 'Aplikasi mengalami galat: ' + e.message + ' (' + String(e.filename || '').split('/').pop() + ':' + (e.lineno || 0) + '). ';
+    var b = document.createElement('button'); b.textContent = 'Muat ulang bersih'; b.style.cssText = 'margin-top:6px;display:block;min-height:40px;border:0;border-radius:6px;padding:0 12px;font:700 14px Arial,sans-serif';
+    b.onclick = bersihkan; d.appendChild(b);
+    (document.body || document.documentElement).appendChild(d);
+  });
   var KEY_URL = APP + ':gasUrl', KEY_DATA = APP + ':data:';
   var CACHE_FN = { muatSemua: 1, segarkan: 1 };
   var qs = new URLSearchParams(location.search), qUrl = qs.get('gas');
