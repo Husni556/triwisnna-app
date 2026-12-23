@@ -102,7 +102,7 @@ dialog form{display:flex;flex-direction:column;max-height:92vh}.db{overflow:auto
 #bAntre{background:#FEF3C7;color:#92400E;border-color:#FCD34D;font-weight:600}
 @media(max-width:700px){.g2{grid-template-columns:1fr}.fdlg .db{max-height:none}.hs button{flex:1 1 30%;min-height:46px}.hs .num{flex:1 1 100%}.hs .num input{flex:1;font-size:16px;min-height:46px}.hs .ico{flex:0 0 auto}.ckbar{top:-12px}}
 
-.ptadd{display:flex;gap:8px;align-items:flex-end}.ptadd label{flex:1}.ptadd button{min-height:44px;white-space:nowrap}
+.ptadd{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}.ptadd label{min-width:160px}.ptadd .ptp{flex:0 1 130px;min-width:110px}.ptadd label{flex:1}.ptadd button{min-height:44px;white-space:nowrap}
 .ptpin{background:#ECFDF5;border:1px solid #86EFAC;border-radius:8px;padding:12px;font-size:14px}.ptpin b.pin{font-size:26px;letter-spacing:4px;display:block;margin:4px 0;font-variant-numeric:tabular-nums}
 .ptrow{display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.ptrow .nm{flex:1;min-width:140px;font-weight:600}.ptrow .nm small{display:block;font-weight:400;color:var(--ink2)}.ptrow button{min-height:40px}
 .ptrow.off .nm{color:var(--ink2);text-decoration:line-through}.rofl{background:#FEF3C7;border:1px solid #FCD34D;border-radius:8px;padding:8px 12px;font-size:13px}
@@ -115,6 +115,7 @@ dialog form{display:flex;flex-direction:column;max-height:92vh}.db{overflow:auto
   <button id="bSeg" title="Muat ulang data">⟳ Segarkan</button>
   <button id="bAntre" type="button" hidden></button>
   <button id="bPetugas" type="button" hidden>👥 Petugas</button>
+  <button id="bGanti" type="button" hidden>🔑 Ganti PIN</button>
   <button id="bMasuk">Masuk</button>
   <button id="instBtn" type="button">📲 Pasang di HP</button>
 </header>
@@ -155,13 +156,19 @@ dialog form{display:flex;flex-direction:column;max-height:92vh}.db{overflow:auto
 </dialog>
 <dialog id="dSuara" style="width:min(460px,94vw)"><div class="dh"><span>Suara tanpa sinyal</span><span style="cursor:pointer" id="sX">✕</span></div><div class="db" style="grid-template-columns:1fr" id="sIsi"></div></dialog>
 <input type="file" id="fFoto" accept="image/*" capture="environment" hidden>
-<dialog id="dPin" style="width:min(360px,92vw)"><form id="fPin"><div class="dh"><span>Masuk</span></div><div class="db" style="grid-template-columns:1fr"><label>PIN admin atau PIN petugas<input id="pin" type="password" inputmode="numeric" autocomplete="off" required></label><span class="note">Petugas mendapat PIN dari admin. Nama Anda otomatis tercatat sebagai pemeriksa.</span></div><div class="df"><button type="button" id="pBatal">Batal</button><button type="submit" class="pri">Masuk</button></div></form></dialog>
+<dialog id="dPin" style="width:min(360px,92vw)"><form id="fPin"><div class="dh"><span>Masuk</span></div><div class="db" style="grid-template-columns:1fr"><label>Nama<select id="pinSiapa"><option value="admin">Admin</option></select></label><label>PIN<input id="pin" type="password" inputmode="numeric" autocomplete="off" required></label><span class="note">Petugas mendapat PIN dari admin. Nama Anda otomatis tercatat sebagai pemeriksa.</span></div><div class="df"><button type="button" id="pBatal">Batal</button><button type="submit" class="pri">Masuk</button></div></form></dialog>
+<dialog id="dGanti" style="width:min(380px,92vw)"><form id="fGanti"><div class="dh"><span>Ganti PIN saya</span></div><div class="db" style="grid-template-columns:1fr">
+<label>PIN lama<input id="gLama" type="password" inputmode="numeric" autocomplete="current-password" required></label>
+<label>PIN baru (6–8 angka)<input id="gBaru" type="password" inputmode="numeric" autocomplete="new-password" minlength="6" maxlength="8" required></label>
+<label>Ulangi PIN baru<input id="gUlang" type="password" inputmode="numeric" autocomplete="new-password" required></label>
+<span class="note">Pilih angka yang mudah Anda ingat, tapi jangan yang gampang ditebak seperti 123456, 111111, atau 121212. Tanggal lahir orang lain atau nomor lambung juga lebih aman daripada urutan angka.</span>
+</div><div class="df"><button type="button" id="gBatal">Batal</button><button type="submit" class="pri">Simpan PIN</button></div></form></dialog>
 <dialog id="dPet" style="width:min(520px,96vw)"><form method="dialog" id="fPet"><div class="dh"><span>Petugas pemeriksa</span><button type="button" class="dhb" id="ptX" aria-label="Tutup">✕</button></div>
 <div class="db" style="grid-template-columns:1fr">
-<div class="ptadd"><label>Nama petugas baru<input id="ptNama" maxlength="60" autocomplete="off" placeholder="mis. Budi Santoso"></label><button type="button" class="pri" id="ptTambah">+ Tambah</button></div>
+<div class="ptadd"><label>Nama petugas baru<input id="ptNama" maxlength="60" autocomplete="off" placeholder="mis. Budi Santoso"></label><label class="ptp">PIN (boleh kosong)<input id="ptPinPilih" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="acak"></label><button type="button" class="pri" id="ptTambah">+ Tambah</button></div>
 <div id="ptPin" class="ptpin" hidden></div>
 <div id="ptList"><div class="note">Memuat…</div></div>
-<span class="note">Petugas bisa mengisi checklist, foto, dan suara, serta mengubah catatannya sendiri. Hanya admin yang bisa menghapus catatan dan mengubah catatan orang lain. PIN hanya tampil sekali; kalau lupa, tekan Reset PIN.</span>
+<span class="note">Petugas bisa mengisi checklist, foto, dan suara, serta mengubah catatannya sendiri. Hanya admin yang bisa menghapus catatan dan mengubah catatan orang lain. PIN boleh ditentukan admin (6–8 angka) atau dibuat acak. Petugas bisa menggantinya sendiri lewat 🔑 Ganti PIN. Kalau lupa, tekan Reset PIN.</span>
 </div></form></dialog>
 <datalist id="dlLam"></datalist><datalist id="dlKat"></datalist><datalist id="dlDept"></datalist><datalist id="dlDiv"></datalist>
 <div id="toast"></div>
@@ -518,21 +525,30 @@ setInterval(function(){if(ANTRE.length&&navigator.onLine&&tok)kirimAntre()},6000
 
 function keluar(){tok='';sesi=null;localStorage.removeItem('commTok');localStorage.removeItem('commSesi');akun();badge()}
 function gagal(e){var m=String(e&&e.message||e);if(/SESI/.test(m))keluar();toast(m.replace(/^.*(SESI|HAK): /,''),5000)}
-var lanjutPin=null;function minta(lanjut){lanjutPin=lanjut||null;$('#pin').value='';$('#dPin').showModal();$('#pin').focus()}
+var lanjutPin=null;
+function isiSiapa(l){var sel=$('#pinSiapa'),pil=localStorage.getItem('commSiapa')||sel.value||'admin';sel.innerHTML=(l||[]).slice().sort(function(a,b){return a.nama<b.nama?-1:1}).map(function(x){return '<option value="'+esc(x.id)+'">'+esc(x.nama)+'</option>'}).join('')+'<option value="admin">Admin</option>';sel.value=pil;if(!sel.value)sel.selectedIndex=0}
+function minta(lanjut){lanjutPin=lanjut||null;$('#pin').value='';var c=[];try{c=JSON.parse(localStorage.getItem('commPetNama')||'[]')}catch(e){}isiSiapa(c);$('#dPin').showModal();$('#pin').focus();
+  if(navigator.onLine)gs('namaPetugas').then(function(l){localStorage.setItem('commPetNama',JSON.stringify(l||[]));isiSiapa(l)}).catch(function(){})}
 $('#pBatal').onclick=function(){$('#dPin').close()};
-$('#fPin').onsubmit=function(ev){ev.preventDefault();gs('masuk',$('#pin').value).then(function(t){if(typeof t==='string')t={token:t,peran:'admin',nama:'Admin',id:''};tok=t.token;sesi={peran:t.peran,nama:t.nama,id:t.id};localStorage.setItem('commTok',tok);localStorage.setItem('commSesi',JSON.stringify(sesi));akun();$('#dPin').close();toast('Masuk sebagai '+sesi.nama+'.');if(lanjutPin)lanjutPin();badge();kirimAntre()}).catch(gagal)};
-function akun(){$('#bMasuk').textContent=tok?'Keluar ('+(sesi?sesi.nama:'Admin')+')':'Masuk';$('#bPetugas').hidden=!(tok&&sesi&&sesi.peran==='admin')}
+$('#fPin').onsubmit=function(ev){ev.preventDefault();localStorage.setItem('commSiapa',$('#pinSiapa').value);gs('masuk',$('#pin').value,$('#pinSiapa').value).then(function(t){if(typeof t==='string')t={token:t,peran:'admin',nama:'Admin',id:''};tok=t.token;sesi={peran:t.peran,nama:t.nama,id:t.id};localStorage.setItem('commTok',tok);localStorage.setItem('commSesi',JSON.stringify(sesi));akun();$('#dPin').close();toast('Masuk sebagai '+sesi.nama+'.');if(lanjutPin)lanjutPin();badge();kirimAntre()}).catch(gagal)};
+function akun(){$('#bMasuk').textContent=tok?'Keluar ('+(sesi?sesi.nama:'Admin')+')':'Masuk';$('#bPetugas').hidden=!(tok&&sesi&&sesi.peran==='admin');$('#bGanti').hidden=!tok}
 $('#bMasuk').onclick=function(){if(tok){keluar();toast('Sudah keluar.')}else minta()};
 $('#bAntre').onclick=function(){if(!navigator.onLine){toast('Belum ada sinyal. Catatan tersimpan aman di HP dan terkirim otomatis saat sinyal kembali.',5000);return}if(!tok)minta(function(){});else kirimAntre()};
 $('#bSeg').onclick=function(){toast('Memuat ulang…');load(true).then(function(){toast('Data terbaru sudah dimuat.')})};
 $('#bXls').onclick=function(){if(!H)return;var w=new Date(Date.now()+8*3600000).toISOString().slice(0,16).replace('T','_').replace(':','');
   var blob=new Blob([C.xlsx(C.excel(H,{stamp:D.sync}))],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Laporan_Commissioning_TRIWISNNA_'+w+'.xlsx';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000)};
+/* ---------- ganti PIN sendiri ---------- */
+$('#bGanti').onclick=function(){['#gLama','#gBaru','#gUlang'].forEach(function(x){$(x).value=''});$('#dGanti').showModal();$('#gLama').focus()};
+$('#gBatal').onclick=function(){$('#dGanti').close()};
+$('#fGanti').onsubmit=function(ev){ev.preventDefault();var b=$('#gBaru').value.trim();if(!/^\d{6,8}$/.test(b)){toast('PIN baru harus 6 sampai 8 angka.');return}if(b!==$('#gUlang').value.trim()){toast('Ulangi PIN baru belum sama.');return}
+  if(!navigator.onLine){toast('Ganti PIN butuh sinyal.');return}
+  gs('gantiPin',tok,$('#gLama').value.trim(),b).then(function(t){tok=t.token;sesi={peran:t.peran,nama:t.nama,id:t.id};localStorage.setItem('commTok',tok);localStorage.setItem('commSesi',JSON.stringify(sesi));akun();$('#dGanti').close();toast('PIN sudah diganti. Pakai PIN baru mulai sekarang.',5000)}).catch(gagal)};
 /* ---------- kelola petugas (admin) ---------- */
 function gambarPet(list){$('#ptList').innerHTML=list.length?list.map(function(x){return '<div class="ptrow'+(x.aktif?'':' off')+'"><span class="nm">'+esc(x.nama)+'<small>'+(x.aktif?'Aktif':'Nonaktif')+(x.dibuat?' · sejak '+tgl(x.dibuat):'')+'</small></span><button type="button" data-rs="'+esc(x.id)+'">Reset PIN</button><button type="button" data-ak="'+esc(x.id)+'" data-v="'+(x.aktif?0:1)+'">'+(x.aktif?'Nonaktifkan':'Aktifkan')+'</button></div>'}).join(''):'<div class="note">Belum ada petugas. Tambahkan nama di atas.</div>'}
-function tampilPin(r){$('#ptPin').hidden=false;$('#ptPin').innerHTML='PIN untuk <b>'+esc(r.nama)+'</b>:<b class="pin">'+esc(r.pin)+'</b>Berikan ke petugas ini secara langsung. PIN tidak akan tampil lagi.'}
+function tampilPin(r){$('#ptPin').hidden=false;$('#ptPin').innerHTML='PIN untuk <b>'+esc(r.nama)+'</b>:<b class="pin">'+esc(r.pin)+'</b>Berikan ke petugas ini secara langsung. PIN tidak akan tampil lagi. Petugas bisa menggantinya sendiri lewat 🔑 Ganti PIN.'}
 $('#bPetugas').onclick=function(){$('#ptPin').hidden=true;$('#ptNama').value='';$('#ptList').innerHTML='<div class="note">Memuat…</div>';$('#dPet').showModal();gs('daftarPetugas',tok).then(gambarPet).catch(function(e){gagal(e);$('#dPet').close()})};
 $('#ptX').onclick=function(){$('#dPet').close()};
-$('#ptTambah').onclick=function(){var n=$('#ptNama').value.trim();if(!n){toast('Isi nama petugas.');return}var b=this;b.disabled=true;gs('tambahPetugas',tok,n).then(function(r){$('#ptNama').value='';tampilPin(r);gambarPet(r.list)}).catch(gagal).then(function(){b.disabled=false})};
+$('#ptTambah').onclick=function(){var n=$('#ptNama').value.trim();if(!n){toast('Isi nama petugas.');return}var b=this;b.disabled=true;gs('tambahPetugas',tok,n,$('#ptPinPilih').value.trim()).then(function(r){$('#ptNama').value='';$('#ptPinPilih').value='';tampilPin(r);gambarPet(r.list)}).catch(gagal).then(function(){b.disabled=false})};
 $('#ptNama').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('#ptTambah').click()}});
 $('#ptList').addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
   if(t.dataset.rs){if(t.textContent!=='Yakin reset?'){t.textContent='Yakin reset?';setTimeout(function(){t.textContent='Reset PIN'},4000);return}gs('resetPinPetugas',tok,t.dataset.rs).then(function(r){tampilPin(r);gambarPet(r.list)}).catch(gagal)}
